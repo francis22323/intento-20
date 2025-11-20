@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DietGenius - Tu Coach Personal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --accent-color: #f72585;
+            --success-color: #06ffa5;
+            --dark-color: #1a1a2e;
+            --light-color: #f8f9fa;
+            --gradient: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container-fluid {
+            padding: 0;
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            transition: all 0.5s ease;
+        }
+
+        .welcome-screen.hidden {
+            display: none;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #fff, #f72585);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        /* Language Selection */
+        .language-selection {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .language-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .language-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .flag-icon {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+
+        /* Measurement System */
+        .measurement-system {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+        }
+
+        .system-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .system-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        /* Main App */
+        .main-app {
+            display: none;
+            min-height: 100vh;
+            background: #f8f9fa;
+        }
+
+        .main-app.active {
+            display: block;
+        }
+
+        .navbar {
+            background: var(--gradient);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8) !important;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: white !important;
+        }
+
+        .nav-link.active {
+            color: white !important;
+            border-bottom: 2px solid white;
+        }
+
+        /* Steps Container */
+        .steps-container {
+            padding: 2rem 0;
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .step-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .step-description {
+            color: #6c757d;
+        }
+
+        .progress-container {
+            margin-bottom: 2rem;
+        }
+
+        .progress {
+            height: 10px;
+            border-radius: 10px;
+            background: rgba(67, 97, 238, 0.1);
+        }
+
+        .progress-bar {
+            background: var(--gradient);
+            border-radius: 10px;
+        }
+
+        /* Form Cards */
+        .form-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control, .form-select {
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(67, 97, 238, 0.25);
+        }
+
+        /* Gender Selection */
+        .gender-selection {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .gender-option {
+            flex: 1;
+            padding: 1.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gender-option:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.2);
+        }
+
+        .gender-option.selected {
+            background: var(--gradient);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .gender-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Goal Selection */
+        .goal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .goal-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .goal-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.2);
+        }
+
+        .goal-card.selected {
+            background: var(--gradient);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .goal-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Food Input */
+        .food-input-container {
+            margin-bottom: 2rem;
+        }
+
+        .food-tag {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin: 0.25rem;
+            font-size: 0.9rem;
+        }
+
+        .food-tag .remove-food {
+            margin-left: 0.5rem;
+            cursor: pointer;
+        }
+
+        /* Recipe Cards */
+        .recipe-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .recipe-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .recipe-content {
+            padding: 1.5rem;
+        }
+
+        .recipe-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .recipe-description {
+            color: #6c757d;
+            margin-bottom: 1rem;
+        }
+
+        .nutrition-info {
+            display: flex;
+            justify-content: space-between;
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        .nutrition-item {
+            text-align: center;
+        }
+
+        .nutrition-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nutrition-label {
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+
+        /* Exercise Cards */
+        .exercise-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .exercise-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .exercise-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .exercise-content {
+            padding: 1.5rem;
+        }
+
+        .exercise-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .exercise-description {
+            color: #6c757d;
+            margin-bottom: 1rem;
+        }
+
+        .exercise-details {
+            display: flex;
+            justify-content: space-between;
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        .exercise-item {
+            text-align: center;
+        }
+
+        .exercise-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .exercise-label {
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+
+        /* Buttons */
+        .btn-primary-custom {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn-secondary-custom {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            padding: 0.75rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary-custom:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .btn-group-custom {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .goal-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .btn-group-custom {
+                flex-direction: column;
+            }
+            
+            .btn-primary-custom, .btn-secondary-custom {
+                width: 100%;
+            }
+        }
+
+        /* Loading Animation */
+        .loading-container {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+        }
+
+        .loading-container.active {
+            display: flex;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(67, 97, 238, 0.2);
+            border-radius: 50%;
+            border-top-color: var(--primary-color);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification-icon {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            color: var(--success-color);
+        }
+
+        .notification-message {
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <!-- Welcome Screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+            <div class="logo">DietGenius</div>
+            <div class="tagline">Tu coach personal de nutrición y fitness</div>
+            
+            <!-- Language Selection -->
+            <div class="language-selection">
+                <h3 class="mb-3 text-center">Selecciona tu idioma</h3>
+                <button class="language-btn" onclick="selectLanguage('es')">
+                    <div>
+                        <span class="flag-icon">🇪🇸</span>
+                        <span>Español</span>
+                    </div>
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+                <button class="language-btn" onclick="selectLanguage('en')">
+                    <div>
+                        <span class="flag-icon">🇬🇧</span>
+                        <span>English</span>
+                    </div>
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+                <button class="language-btn" onclick="selectLanguage('fr')">
+                    <div>
+                        <span class="flag-icon">🇫🇷</span>
+                        <span>Français</span>
+                    </div>
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+                <button class="language-btn" onclick="selectLanguage('pt')">
+                    <div>
+                        <span class="flag-icon">🇵🇹</span>
+                        <span>Português</span>
+                    </div>
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+            
+            <!-- Measurement System Selection -->
+            <div class="measurement-system" id="measurementSystem" style="display: none;">
+                <h3 class="mb-3 text-center">Selecciona tu sistema de medición</h3>
+                <button class="system-btn" onclick="selectMeasurementSystem('metric')">
+                    <i class="bi bi-rulers me-2"></i>
+                    <span>Métrico (kg, cm)</span>
+                </button>
+                <button class="system-btn" onclick="selectMeasurementSystem('imperial')">
+                    <i class="bi bi-speedometer2 me-2"></i>
+                    <span>Imperial (lb, ft)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main App -->
+        <div class="main-app" id="mainApp">
+            <!-- Navigation -->
+            <nav class="navbar navbar-expand-lg navbar-dark">
+                <div class="container">
+                    <a class="navbar-brand" href="#">DietGenius</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav ms-auto">
+                            <li class="nav-item">
+                                <a class="nav-link active" href="#" onclick="showStep(1)">Perfil</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showStep(2)">Objetivo</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showStep(3)">Alimentos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showStep(4)">Recetas</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showStep(5)">Ejercicios</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Steps Container -->
+            <div class="container steps-container">
+                <!-- Progress Bar -->
+                <div class="progress-container">
+                    <div class="progress">
+                        <div class="progress-bar" id="progressBar" role="progressbar" style="width: 20%"></div>
+                    </div>
+                </div>
+
+                <!-- Step 1: Personal Information -->
+                <div class="step active" id="step1">
+                    <div class="step-header">
+                        <h2 class="step-title">Información Personal</h2>
+                        <p class="step-description">Cuéntanos sobre ti para personalizar tu plan</p>
+                    </div>
+
+                    <div class="form-card">
+                        <h4 class="mb-3">Género</h4>
+                        <div class="gender-selection">
+                            <div class="gender-option" onclick="selectGender('male')">
+                                <div class="gender-icon">♂️</div>
+                                <div>Masculino</div>
+                            </div>
+                            <div class="gender-option" onclick="selectGender('female')">
+                                <div class="gender-icon">♀️</div>
+                                <div>Femenino</div>
+                            </div>
+                            <div class="gender-option" onclick="selectGender('other')">
+                                <div class="gender-icon">⚧️</div>
+                                <div>Otro</div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="age" class="form-label">Edad</label>
+                                <input type="number" class="form-control" id="age" placeholder="25">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="weight" class="form-label">Peso <span id="weightUnit">(kg)</span></label>
+                                <input type="number" class="form-control" id="weight" placeholder="70">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="height" class="form-label">Estatura <span id="heightUnit">(cm)</span></label>
+                                <input type="number" class="form-control" id="height" placeholder="170">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="activity" class="form-label">Nivel de Actividad</label>
+                                <select class="form-select" id="activity">
+                                    <option value="sedentary">Sedentario</option>
+                                    <option value="light">Ligero (1-3 días/semana)</option>
+                                    <option value="moderate">Moderado (3-5 días/semana)</option>
+                                    <option value="active">Activo (6-7 días/semana)</option>
+                                    <option value="very-active">Muy Activo (atleta)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="btn-group-custom">
+                        <button class="btn-secondary-custom" onclick="resetForm()">Reiniciar</button>
+                        <button class="btn-primary-custom" onclick="nextStep()">Siguiente</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Goal Selection -->
+                <div class="step" id="step2">
+                    <div class="step-header">
+                        <h2 class="step-title">¿Cuál es tu objetivo?</h2>
+                        <p class="step-description">Selecciona el objetivo que quieres alcanzar</p>
+                    </div>
+
+                    <div class="form-card">
+                        <h4 class="mb-3">Objetivos Principales</h4>
+                        <div class="goal-grid">
+                            <div class="goal-card" onclick="selectGoal('muscle')">
+                                <div class="goal-icon">💪</div>
+                                <div>Ganar Masa Muscular</div>
+                            </div>
+                            <div class="goal-card" onclick="selectGoal('endurance')">
+                                <div class="goal-icon">🏃</div>
+                                <div>Mejorar Resistencia</div>
+                            </div>
+                            <div class="goal-card" onclick="selectGoal('weight-loss')">
+                                <div class="goal-icon">⚖️</div>
+                                <div>Pérdida de Peso</div>
+                            </div>
+                            <div class="goal-card" onclick="selectGoal('maintenance')">
+                                <div class="goal-icon">🔄</div>
+                                <div>Mantenimiento</div>
+                            </div>
+                        </div>
+
+                        <h4 class="mb-3 mt-4">Deportes Específicos</h4>
+                        <div class="goal-grid">
+                            <div class="goal-card" onclick="selectGoal('football')">
+                                <div class="goal-icon">⚽</div>
+                                <div>Fútbol</div>
+                            </div>
+                            <div class="goal-card" onclick="selectGoal('basketball')">
+                                <div class="goal-icon">🏀</div>
+                                <div>Baloncesto</div>
+                            </div>
+                            <div class="goal-card" onclick="selectGoal('boxing')">
+                                <div class="goal-icon">🥊</div>
+                                <div>Boxeo</div>
+                            </div>
+                            <div class="goal-card" onclick="selectGoal('swimming')">
+                                <div class="goal-icon">🏊</div>
+                                <div>Natación</div>
+                            </div>
+                            <div class="goal-card" onclick="selectGoal('cycling')">
+                                <div class="goal-icon">🚴</div>
+                                <div>Ciclismo</div>
+                            </div>
+                            <div class="goal-card" onclick="selectGoal('yoga')">
+                                <div class="goal-icon">🧘</div>
+                                <div>Yoga</div>
+                            </div>
+                            <div class="goal-card" onclick="selectGoal('tennis')">
+                                <div class="goal-icon">🎾</div>
+                                <div>Tenis</div>
+                            </div>
+                            <div class="goal-card" onclick="selectGoal('running')">
+                                <div class="goal-icon">🏃‍♂️</div>
+                                <div>Correr</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="btn-group-custom">
+                        <button class="btn-secondary-custom" onclick="prevStep()">Anterior</button>
+                        <button class="btn-primary-custom" onclick="nextStep()">Siguiente</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Food Input -->
+                <div class="step" id="step3">
+                    <div class="step-header">
+                        <h2 class="step-title">¿Qué alimentos tienes?</h2>
+                        <p class="step-description">Agrega los alimentos que tienes disponibles para crear recetas personalizadas</p>
+                    </div>
+
+                    <div class="form-card">
+                        <div class="food-input-container">
+                            <div class="input-group mb-3">
+                                <input type="text" class="form-control" id="foodInput" placeholder="Ej: pollo, arroz, tomate...">
+                                <button class="btn btn-primary" type="button" onclick="addFood()">Agregar</button>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <h5>Alimentos seleccionados:</h5>
+                                <div id="selectedFoods">
+                                    <!-- Los alimentos se agregarán aquí dinámicamente -->
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <h5>Alimentos comunes (haz clic para agregar):</h5>
+                                <div class="d-flex flex-wrap">
+                                    <span class="food-tag" onclick="quickAddFood('pollo')">pollo</span>
+                                    <span class="food-tag" onclick="quickAddFood('carne')">carne</span>
+                                    <span class="food-tag" onclick="quickAddFood('pescado')">pescado</span>
+                                    <span class="food-tag" onclick="quickAddFood('arroz')">arroz</span>
+                                    <span class="food-tag" onclick="quickAddFood('pasta')">pasta</span>
+                                    <span class="food-tag" onclick="quickAddFood('patatas')">patatas</span>
+                                    <span class="food-tag" onclick="quickAddFood('verduras')">verduras</span>
+                                    <span class="food-tag" onclick="quickAddFood('frutas')">frutas</span>
+                                    <span class="food-tag" onclick="quickAddFood('huevos')">huevos</span>
+                                    <span class="food-tag" onclick="quickAddFood('legumbres')">legumbres</span>
+                                    <span class="food-tag" onclick="quickAddFood('lacteos')">lácteos</span>
+                                    <span class="food-tag" onclick="quickAddFood('pan')">pan</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="btn-group-custom">
+                        <button class="btn-secondary-custom" onclick="prevStep()">Anterior</button>
+                        <button class="btn-primary-custom" onclick="generateRecipes()">Generar Recetas</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Recipes -->
+                <div class="step" id="step4">
+                    <div class="step-header">
+                        <h2 class="step-title">Tus Recetas Personalizadas</h2>
+                        <p class="step-description">Basadas en tus objetivos y los alimentos disponibles</p>
+                    </div>
+
+                    <div class="loading-container" id="loadingContainer">
+                        <div class="spinner"></div>
+                    </div>
+
+                    <div id="recipesContainer">
+                        <!-- Las recetas se agregarán aquí dinámicamente -->
+                    </div>
+
+                    <div class="btn-group-custom">
+                        <button class="btn-secondary-custom" onclick="prevStep()">Anterior</button>
+                        <button class="btn-primary-custom" onclick="nextStep()">Ver Ejercicios</button>
+                    </div>
+                </div>
+
+                <!-- Step 5: Exercises -->
+                <div class="step" id="step5">
+                    <div class="step-header">
+                        <h2 class="step-title">Tu Plan de Ejercicios</h2>
+                        <p class="step-description">Personalizado según tu objetivo y nivel de actividad</p>
+                    </div>
+
+                    <div class="loading-container" id="exerciseLoadingContainer">
+                        <div class="spinner"></div>
+                    </div>
+
+                    <div id="exercisesContainer">
+                        <!-- Los ejercicios se agregarán aquí dinámicamente -->
+                    </div>
+
+                    <div class="btn-group-custom">
+                        <button class="btn-secondary-custom" onclick="prevStep()">Anterior</button>
+                        <button class="btn-primary-custom" onclick="resetForm()">Comenzar de Nuevo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <div class="notification-icon">
+            <i class="bi bi-check-circle-fill"></i>
+        </div>
+        <div class="notification-message" id="notificationMessage">
+            Acción completada con éxito
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Global variables
+        let currentStep = 1;
+        let selectedLanguage = 'es';
+        let measurementSystem = 'metric';
+        let userData = {
+            gender: '',
+            age: '',
+            weight: '',
+            height: '',
+            activity: '',
+            goal: '',
+            foods: []
+        };
+
+        // Recipe database with relevant images
+        const recipeDatabase = {
+            pollo: {
+                name: 'Pechuga de Pollo a la Parrilla',
+                description: 'Deliciosa pechuga de pollo marinada y a la parrilla, perfecta para ganar masa muscular.',
+                calories: 165,
+                protein: 31,
+                carbs: 0,
+                fat: 3.6,
+                image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&h=400&fit=crop'
+            },
+            carne: {
+                name: 'Carne Asada con Verduras',
+                description: 'Carne de res magra asada con una selección de verduras frescas.',
+                calories: 250,
+                protein: 26,
+                carbs: 0,
+                fat: 15,
+                image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&h=400&fit=crop'
+            },
+            pescado: {
+                name: 'Salmón al Horno',
+                description: 'Salmón fresco al horno con limón y hierbas, rico en omega-3.',
+                calories: 208,
+                protein: 22,
+                carbs: 0,
+                fat: 13,
+                image: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800&h=400&fit=crop'
+            },
+            arroz: {
+                name: 'Arroz Integral con Verduras',
+                description: 'Arroz integral cocido con una mezcla colorida de verduras salteadas.',
+                calories: 216,
+                protein: 5,
+                carbs: 45,
+                fat: 1.8,
+                image: 'https://images.unsplash.com/photo-1536304993881-ff1e5d5c2534?w=800&h=400&fit=crop'
+            },
+            pasta: {
+                name: 'Pasta Integral con Salsa de Tomate',
+                description: 'Pasta integral con salsa de tomate casera y albahaca fresca.',
+                calories: 200,
+                protein: 8,
+                carbs: 40,
+                fat: 2,
+                image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&h=400&fit=crop'
+            },
+            patatas: {
+                name: 'Patatas Asadas con Romero',
+                description: 'Patatas asadas con aceite de oliva y romero fresco.',
+                calories: 154,
+                protein: 3,
+                carbs: 34,
+                fat: 0.2,
+                image: 'https://images.unsplash.com/photo-1512058564366-18510be2c191?w=800&h=400&fit=crop'
+            },
+            verduras: {
+                name: 'Ensalada Mixta Fresca',
+                description: 'Ensalada variada con lechuga, tomate, pepino y aderezo ligero.',
+                calories: 50,
+                protein: 2,
+                carbs: 10,
+                fat: 0.2,
+                image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&h=400&fit=crop'
+            },
+            frutas: {
+                name: 'Fruta Fresca de Temporada',
+                description: 'Selección de frutas frescas de temporada, ricas en vitaminas.',
+                calories: 80,
+                protein: 1,
+                carbs: 20,
+                fat: 0.2,
+                image: 'https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=800&h=400&fit=crop'
+            },
+            huevos: {
+                name: 'Huevos Revueltos con Espinacas',
+                description: 'Huevos revueltos cremosos con espinacas frescas y un toque de queso.',
+                calories: 180,
+                protein: 14,
+                carbs: 2,
+                fat: 12,
+                image: 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=800&h=400&fit=crop'
+            },
+            legumbres: {
+                name: 'Lentejas Estofadas',
+                description: 'Lentejas cocidas lentamente con verduras y especias aromáticas.',
+                calories: 230,
+                protein: 18,
+                carbs: 40,
+                fat: 0.8,
+                image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&h=400&fit=crop'
+            },
+            lacteos: {
+                name: 'Yogur Griego con Frutas',
+                description: 'Yogur griego cremoso con frutas frescas y un toque de miel.',
+                calories: 150,
+                protein: 15,
+                carbs: 20,
+                fat: 2,
+                image: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800&h=400&fit=crop'
+            },
+            pan: {
+                name: 'Pan Integral con Aguacate',
+                description: 'Rebanada de pan integral tostado con aguacate fresco y un toque de limón.',
+                calories: 160,
+                protein: 4,
+                carbs: 25,
+                fat: 7,
+                image: 'https://images.unsplash.com/photo-1586444248902-2f64eddc13df?w=800&h=400&fit=crop'
+            }
+        };
+
+        // Combined recipes
+        const combinedRecipes = [
+            {
+                name: 'Bowl de Proteína Completo',
+                description: 'Un bowl balanceado con pollo a la parrilla, arroz integral, verduras salteadas y aguacate.',
+                calories: 450,
+                protein: 40,
+                carbs: 35,
+                fat: 15,
+                image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&h=400&fit=crop',
+                ingredients: ['pollo', 'arroz', 'verduras']
+            },
+            {
+                name: 'Ensalada de Atún y Legumbres',
+                description: 'Ensalada nutritiva con atún, lentejas, verduras frescas y aderezo de yogur.',
+                calories: 380,
+                protein: 32,
+                carbs: 30,
+                fat: 10,
+                image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800&h=400&fit=crop',
+                ingredients: ['pescado', 'legumbres', 'verduras', 'lacteos']
+            },
+            {
+                name: 'Pasta con Carne y Tomate',
+                description: 'Pasta integral con carne molida magra y salsa de tomate casera.',
+                calories: 420,
+                protein: 28,
+                carbs: 45,
+                fat: 12,
+                image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&h=400&fit=crop',
+                ingredients: ['pasta', 'carne', 'verduras']
+            },
+            {
+                name: 'Revuelto de Huevos con Patatas',
+                description: 'Huevos revueltos con patatas salteadas y verduras de temporada.',
+                calories: 340,
+                protein: 18,
+                carbs: 35,
+                fat: 14,
+                image: 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=800&h=400&fit=crop',
+                ingredients: ['huevos', 'patatas', 'verduras']
+            },
+            {
+                name: 'Bowl de Quinoa y Salmón',
+                description: 'Quinoa cocida con salmón a la parrilla, aguacate y aderezo de limón.',
+                calories: 410,
+                protein: 35,
+                carbs: 30,
+                fat: 16,
+                image: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800&h=400&fit=crop',
+                ingredients: ['pescado', 'arroz', 'verduras']
+            }
+        ];
+
+        // Exercise database
+        const exerciseDatabase = {
+            muscle: [
+                {
+                    name: 'Sentadillas con Barra',
+                    description: 'Ejercicio fundamental para desarrollar piernas y glúteos.',
+                    sets: '4 series',
+                    reps: '8-12 repeticiones',
+                    rest: '90 segundos',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Press de Banca',
+                    description: 'Excelente para desarrollar el pectoral, tríceps y hombros.',
+                    sets: '4 series',
+                    reps: '8-10 repeticiones',
+                    rest: '90 segundos',
+                    image: 'https://images.unsplash.com/photo-1517963879433-6ad2193621a3?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Deadlift',
+                    description: 'El rey de los ejercicios para fuerza total.',
+                    sets: '4 series',
+                    reps: '5-8 repeticiones',
+                    rest: '120 segundos',
+                    image: 'https://images.unsplash.com/photo-1581009146145-b5ef0b87d1d0?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Dominadas',
+                    description: 'Perfectas para desarrollar espalda y bíceps.',
+                    sets: '3 series',
+                    reps: 'Al fallo',
+                    rest: '60 segundos',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                }
+            ],
+            endurance: [
+                {
+                    name: 'Correr en Cinta',
+                    description: 'Cardio de impacto moderado para mejorar resistencia.',
+                    duration: '30-45 minutos',
+                    intensity: 'Zona 2-3',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'HIIT',
+                    description: 'Entrenamiento de intervalos de alta intensidad.',
+                    duration: '20 minutos',
+                    intensity: 'Alta',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Ciclismo',
+                    description: 'Cardio de bajo impacto con alta resistencia.',
+                    duration: '45-60 minutos',
+                    intensity: 'Moderada',
+                    image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Natación',
+                    description: 'Ejercicio completo de cuerpo con bajo impacto.',
+                    duration: '30-45 minutos',
+                    intensity: 'Moderada',
+                    image: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?w=800&h=400&fit=crop'
+                }
+            ],
+            'weight-loss': [
+                {
+                    name: 'Circuito Completo',
+                    description: 'Combinación de ejercicios para quemar calorías.',
+                    rounds: '3-4 rondas',
+                    duration: '45 segundos por ejercicio',
+                    rest: '15 segundos entre ejercicios',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Burpees',
+                    description: 'Ejercicio completo que quema muchas calorías.',
+                    sets: '3 series',
+                    reps: '15-20 repeticiones',
+                    rest: '60 segundos',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Saltos a la Caja',
+                    description: 'Ejercicio pliométrico para acelerar el metabolismo.',
+                    sets: '3 series',
+                    reps: '12-15 repeticiones',
+                    rest: '60 segundos',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Kettlebell Swings',
+                    description: 'Excelente para quemar grasa y mejorar condición.',
+                    sets: '4 series',
+                    reps: '20-25 repeticiones',
+                    rest: '45 segundos',
+                    image: 'https://images.unsplash.com/photo-1581009146145-b5ef0b87d1d0?w=800&h=400&fit=crop'
+                }
+            ],
+            maintenance: [
+                {
+                    name: 'Yoga Flow',
+                    description: 'Secuencia de yoga para flexibilidad y bienestar.',
+                    duration: '30-45 minutos',
+                    focus: 'Flexibilidad y equilibrio',
+                    image: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Pilates',
+                    description: 'Fortalecimiento del core y postura.',
+                    duration: '30-40 minutos',
+                    focus: 'Core y estabilidad',
+                    image: 'https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Caminata Rápida',
+                    description: 'Cardio suave para mantenerse activo.',
+                    duration: '45-60 minutos',
+                    intensity: 'Ligera',
+                    image: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Estiramientos',
+                    description: 'Sesión de estiramientos profundos.',
+                    duration: '20-30 minutos',
+                    focus: 'Movilidad',
+                    image: 'https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=800&h=400&fit=crop'
+                }
+            ],
+            football: [
+                {
+                    name: 'Sprints y Cambios de Dirección',
+                    description: 'Simula movimientos específicos del fútbol.',
+                    sets: '6 series',
+                    distance: '20-30 metros',
+                    rest: '45 segundos',
+                    image: 'https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Ejercicios de Agilidad con Conos',
+                    description: 'Mejora la coordinación y velocidad de reacción.',
+                    duration: '15-20 minutos',
+                    focus: 'Agilidad',
+                    image: 'https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Saltos Pliométricos',
+                    description: 'Mejora la potencia en las piernas.',
+                    sets: '4 series',
+                    reps: '10-12 repeticiones',
+                    rest: '60 segundos',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Ejercicios de Core',
+                    description: 'Fortalecimiento para estabilidad en el campo.',
+                    duration: '15 minutos',
+                    focus: 'Estabilidad',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                }
+            ],
+            basketball: [
+                {
+                    name: 'Saltos Verticales',
+                    description: 'Mejora la altura del salto.',
+                    sets: '4 series',
+                    reps: '12-15 repeticiones',
+                    rest: '90 segundos',
+                    image: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Agilidad con Escalera',
+                    description: 'Mejora la velocidad de pies.',
+                    duration: '10-15 minutos',
+                    focus: 'Velocidad',
+                    image: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Lanzamientos de Medicina Ball',
+                    description: 'Mejora la potencia del lanzamiento.',
+                    sets: '3 series',
+                    reps: '10-12 repeticiones',
+                    rest: '60 segundos',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Defensas Laterales',
+                    description: 'Mejora el movimiento defensivo.',
+                    duration: '10 minutos',
+                    focus: 'Movilidad lateral',
+                    image: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?w=800&h=400&fit=crop'
+                }
+            ],
+            boxing: [
+                {
+                    name: 'Saco de Boxeo',
+                    description: 'Combinación de golpes y resistencia.',
+                    rounds: '5 rondas',
+                    duration: '3 minutos por ronda',
+                    rest: '1 minuto entre rondas',
+                    image: 'https://images.unsplash.com/photo-1554907984-15263bfd63bd?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Cuerda para Saltar',
+                    description: 'Mejora el ritmo y la resistencia.',
+                    duration: '10-15 minutos',
+                    intensity: 'Moderada',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Shadow Boxing',
+                    description: 'Técnica y velocidad sin oposición.',
+                    rounds: '3 rondas',
+                    duration: '3 minutos por ronda',
+                    rest: '1 minuto',
+                    image: 'https://images.unsplash.com/photo-1554907984-15263bfd63bd?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Fortalecimiento de Core',
+                    description: 'Base para la potencia de golpes.',
+                    duration: '15 minutos',
+                    focus: 'Rotación y estabilidad',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                }
+            ],
+            swimming: [
+                {
+                    name: 'Nado Libre Intervalos',
+                    description: 'Mejora la velocidad y resistencia.',
+                    sets: '8 series',
+                    distance: '50 metros',
+                    rest: '30 segundos',
+                    image: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Ejercicios de Técnica',
+                    description: 'Mejora la eficiencia en el agua.',
+                    duration: '20-30 minutos',
+                    focus: 'Técnica',
+                    image: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Fortalecimiento en Seco',
+                    description: 'Ejercicios específicos para nadadores.',
+                    duration: '30 minutos',
+                    focus: 'Hombros y espalda',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Respiración y Flexibilidad',
+                    description: 'Mejora la capacidad pulmonar.',
+                    duration: '15 minutos',
+                    focus: 'Respiración',
+                    image: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?w=800&h=400&fit=crop'
+                }
+            ],
+            cycling: [
+                {
+                    name: 'Entrenamiento en Colina',
+                    description: 'Simula subidas para mejorar fuerza.',
+                    duration: '30-45 minutos',
+                    intensity: 'Alta',
+                    image: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Sprints en Bici',
+                    description: 'Mejora la velocidad máxima.',
+                    sets: '6-8 sprints',
+                    duration: '30 segundos',
+                    rest: '2 minutos',
+                    image: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Entrenamiento de Umbral',
+                    description: 'Mejora el rendimiento sostenido.',
+                    duration: '40 minutos',
+                    intensity: 'Zona umbral',
+                    image: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Fortalecimiento de Piernas',
+                    description: 'Ejercicios complementarios.',
+                    duration: '20-30 minutos',
+                    focus: 'Cuádriceps y glúteos',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                }
+            ],
+            yoga: [
+                {
+                    name: 'Saludo al Sol',
+                    description: 'Secuencia completa para empezar el día.',
+                    rounds: '5-10 rondas',
+                    focus: 'Flujo y respiración',
+                    image: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Posturas de Equilibrio',
+                    description: 'Mejora la concentración y estabilidad.',
+                    duration: '20-30 minutos',
+                    focus: 'Equilibrio',
+                    image: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Yin Yoga',
+                    description: 'Estiramientos profundos y relajación.',
+                    duration: '45-60 minutos',
+                    focus: 'Flexibilidad',
+                    image: 'https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Meditación y Respiración',
+                    description: 'Calmación mental y reducción de estrés.',
+                    duration: '15-20 minutos',
+                    focus: 'Mindfulness',
+                    image: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&h=400&fit=crop'
+                }
+            ],
+            tennis: [
+                {
+                    name: 'Movimientos Laterales',
+                    description: 'Mejora la cobertura de la cancha.',
+                    duration: '15-20 minutos',
+                    focus: 'Agilidad lateral',
+                    image: 'https://images.unsplash.com/photo-1595435934249-5e74887c6059?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Ejercicios de Mano',
+                    description: 'Mejora la precisión y fuerza.',
+                    duration: '20-30 minutos',
+                    focus: 'Muñeca y antebrazo',
+                    image: 'https://images.unsplash.com/photo-1595435934249-5e74887c6059?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Sprints Cortos',
+                    description: 'Mejora la explosividad en la cancha.',
+                    sets: '8-10 series',
+                    distance: '10-15 metros',
+                    rest: '45 segundos',
+                    image: 'https://images.unsplash.com/photo-1595435934249-5e74887c6059?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Rotación del Core',
+                    description: 'Mejora la potencia del servicio y golpe.',
+                    duration: '15 minutos',
+                    focus: 'Rotación',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                }
+            ],
+            running: [
+                {
+                    name: 'Intervalos de Velocidad',
+                    description: 'Mejora el ritmo y velocidad.',
+                    sets: '6-8 series',
+                    distance: '400-800 metros',
+                    rest: '90 segundos',
+                    image: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Correr en Colinas',
+                    description: 'Mejora la fuerza y resistencia.',
+                    duration: '30-45 minutos',
+                    focus: 'Fuerza',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Tirada Larga',
+                    description: 'Mejora la resistencia aeróbica.',
+                    duration: '60-90 minutos',
+                    intensity: 'Ligera',
+                    image: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=800&h=400&fit=crop'
+                },
+                {
+                    name: 'Fortalecimiento de Piernas',
+                    description: 'Prevención de lesiones.',
+                    duration: '20-30 minutos',
+                    focus: 'Estabilidad',
+                    image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=400&fit=crop'
+                }
+            ]
+        };
+
+        // Initialize app
+        function initApp() {
+            // Nothing to initialize for now
+        }
+
+        // Language selection
+        function selectLanguage(lang) {
+            selectedLanguage = lang;
+            document.getElementById('measurementSystem').style.display = 'block';
+            showNotification('Idioma seleccionado: ' + getLanguageName(lang));
+        }
+
+        function getLanguageName(lang) {
+            const names = {
+                'es': 'Español',
+                'en': 'English',
+                'fr': 'Français',
+                'pt': 'Português'
+            };
+            return names[lang] || 'Español';
+        }
+
+        // Measurement system selection
+        function selectMeasurementSystem(system) {
+            measurementSystem = system;
+            
+            // Update units based on system
+            if (system === 'imperial') {
+                document.getElementById('weightUnit').textContent = '(lb)';
+                document.getElementById('heightUnit').textContent = '(ft)';
+            } else {
+                document.getElementById('weightUnit').textContent = '(kg)';
+                document.getElementById('heightUnit').textContent = '(cm)';
+            }
+            
+            // Show main app
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('mainApp').classList.add('active');
+            
+            showNotification('Sistema de medición: ' + (system === 'imperial' ? 'Imperial' : 'Métrico'));
+        }
+
+        // Step navigation
+        function showStep(step) {
+            // Hide all steps
+            document.querySelectorAll('.step').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Show current step
+            document.getElementById('step' + step).classList.add('active');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-link').forEach((el, index) => {
+                el.classList.remove('active');
+                if (index === step - 1) {
+                    el.classList.add('active');
+                }
+            });
+            
+            // Update progress bar (now 5 steps)
+            document.getElementById('progressBar').style.width = (step * 20) + '%';
+            
+            currentStep = step;
+        }
+
+        function nextStep() {
+            if (validateCurrentStep()) {
+                saveCurrentStepData();
+                if (currentStep < 5) {
+                    showStep(currentStep + 1);
+                }
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                showStep(currentStep - 1);
+            }
+        }
+
+        // Step validation
+        function validateCurrentStep() {
+            if (currentStep === 1) {
+                // Validate personal information
+                if (!userData.gender) {
+                    showNotification('Por favor selecciona tu género');
+                    return false;
+                }
+                
+                const age = document.getElementById('age').value;
+                if (!age || age < 10 || age > 100) {
+                    showNotification('Por favor ingresa una edad válida');
+                    return false;
+                }
+                
+                const weight = document.getElementById('weight').value;
+                if (!weight || weight < 20 || weight > 300) {
+                    showNotification('Por favor ingresa un peso válido');
+                    return false;
+                }
+                
+                const height = document.getElementById('height').value;
+                if (!height || height < 50 || height > 250) {
+                    showNotification('Por favor ingresa una estatura válida');
+                    return false;
+                }
+                
+                return true;
+            } else if (currentStep === 2) {
+                // Validate goal selection
+                if (!userData.goal) {
+                    showNotification('Por favor selecciona un objetivo');
+                    return false;
+                }
+                return true;
+            } else if (currentStep === 3) {
+                // Validate food selection
+                if (userData.foods.length === 0) {
+                    showNotification('Por favor agrega al menos un alimento');
+                    return false;
+                }
+                return true;
+            }
+            
+            return true;
+        }
+
+        // Save step data
+        function saveCurrentStepData() {
+            if (currentStep === 1) {
+                userData.age = document.getElementById('age').value;
+                userData.weight = document.getElementById('weight').value;
+                userData.height = document.getElementById('height').value;
+                userData.activity = document.getElementById('activity').value;
+            }
+        }
+
+        // Gender selection
+        function selectGender(gender) {
+            userData.gender = gender;
+            
+            // Update UI
+            document.querySelectorAll('.gender-option').forEach(el => {
+                el.classList.remove('selected');
+            });
+            
+            event.currentTarget.classList.add('selected');
+        }
+
+        // Goal selection
+        function selectGoal(goal) {
+            userData.goal = goal;
+            
+            // Update UI
+            document.querySelectorAll('.goal-card').forEach(el => {
+                el.classList.remove('selected');
+            });
+            
+            event.currentTarget.classList.add('selected');
+        }
+
+        // Food management
+        function addFood() {
+            const input = document.getElementById('foodInput');
+            const food = input.value.trim().toLowerCase();
+            
+            if (food && !userData.foods.includes(food)) {
+                userData.foods.push(food);
+                updateFoodDisplay();
+                input.value = '';
+                showNotification('Alimento agregado: ' + food);
+            }
+        }
+
+        function quickAddFood(food) {
+            if (!userData.foods.includes(food)) {
+                userData.foods.push(food);
+                updateFoodDisplay();
+                showNotification('Alimento agregado: ' + food);
+            }
+        }
+
+        function removeFood(food) {
+            const index = userData.foods.indexOf(food);
+            if (index > -1) {
+                userData.foods.splice(index, 1);
+                updateFoodDisplay();
+            }
+        }
+
+        function updateFoodDisplay() {
+            const container = document.getElementById('selectedFoods');
+            container.innerHTML = '';
+            
+            userData.foods.forEach(food => {
+                const tag = document.createElement('span');
+                tag.className = 'food-tag';
+                tag.innerHTML = food + '<span class="remove-food" onclick="removeFood(\'' + food + '\')">×</span>';
+                container.appendChild(tag);
+            });
+        }
+
+        // Generate recipes
+        function generateRecipes() {
+            if (!validateCurrentStep()) {
+                return;
+            }
+            
+            // Show loading
+            document.getElementById('loadingContainer').classList.add('active');
+            
+            // Simulate API call
+            setTimeout(() => {
+                document.getElementById('loadingContainer').classList.remove('active');
+                
+                // Generate recipes based on available foods
+                const recipesContainer = document.getElementById('recipesContainer');
+                recipesContainer.innerHTML = '';
+                
+                // Add individual recipes for each food
+                userData.foods.forEach(food => {
+                    if (recipeDatabase[food]) {
+                        const recipe = recipeDatabase[food];
+                        const recipeCard = createRecipeCard(recipe);
+                        recipesContainer.appendChild(recipeCard);
+                    }
+                });
+                
+                // Add combined recipes if possible
+                const possibleCombinedRecipes = combinedRecipes.filter(recipe => {
+                    return recipe.ingredients.every(ingredient => userData.foods.includes(ingredient));
+                });
+                
+                possibleCombinedRecipes.forEach(recipe => {
+                    const recipeCard = createRecipeCard(recipe);
+                    recipesContainer.appendChild(recipeCard);
+                });
+                
+                // Show next step
+                showStep(4);
+                
+                showNotification('Recetas generadas con éxito');
+            }, 2000);
+        }
+
+        function createRecipeCard(recipe) {
+            const card = document.createElement('div');
+            card.className = 'recipe-card';
+            
+            card.innerHTML = `
+                <div class="recipe-image" style="background-image: url('${recipe.image}')"></div>
+                <div class="recipe-content">
+                    <h3 class="recipe-title">${recipe.name}</h3>
+                    <p class="recipe-description">${recipe.description}</p>
+                    <div class="nutrition-info">
+                        <div class="nutrition-item">
+                            <div class="nutrition-value">${recipe.calories}</div>
+                            <div class="nutrition-label">Calorías</div>
+                        </div>
+                        <div class="nutrition-item">
+                            <div class="nutrition-value">${recipe.protein}g</div>
+                            <div class="nutrition-label">Proteínas</div>
+                        </div>
+                        <div class="nutrition-item">
+                            <div class="nutrition-value">${recipe.carbs}g</div>
+                            <div class="nutrition-label">Carbohidratos</div>
+                        </div>
+                        <div class="nutrition-item">
+                            <div class="nutrition-value">${recipe.fat}g</div>
+                            <div class="nutrition-label">Grasas</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Generate exercises
+        function generateExercises() {
+            // Show loading
+            document.getElementById('exerciseLoadingContainer').classList.add('active');
+            
+            // Simulate API call
+            setTimeout(() => {
+                document.getElementById('exerciseLoadingContainer').classList.remove('active');
+                
+                // Get exercises based on goal
+                const exercisesContainer = document.getElementById('exercisesContainer');
+                exercisesContainer.innerHTML = '';
+                
+                const exercises = exerciseDatabase[userData.goal] || exerciseDatabase['maintenance'];
+                
+                exercises.forEach(exercise => {
+                    const exerciseCard = createExerciseCard(exercise);
+                    exercisesContainer.appendChild(exerciseCard);
+                });
+                
+                showNotification('Plan de ejercicios generado con éxito');
+            }, 2000);
+        }
+
+        function createExerciseCard(exercise) {
+            const card = document.createElement('div');
+            card.className = 'exercise-card';
+            
+            let detailsHTML = '';
+            if (exercise.sets) {
+                detailsHTML = `
+                    <div class="exercise-details">
+                        <div class="exercise-item">
+                            <div class="exercise-value">${exercise.sets}</div>
+                            <div class="exercise-label">Series</div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-value">${exercise.reps}</div>
+                            <div class="exercise-label">Repeticiones</div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-value">${exercise.rest}</div>
+                            <div class="exercise-label">Descanso</div>
+                        </div>
+                    </div>
+                `;
+            } else if (exercise.duration) {
+                detailsHTML = `
+                    <div class="exercise-details">
+                        <div class="exercise-item">
+                            <div class="exercise-value">${exercise.duration}</div>
+                            <div class="exercise-label">Duración</div>
+                        </div>
+                        <div class="exercise-item">
+                            <div class="exercise-value">${exercise.intensity || exercise.focus}</div>
+                            <div class="exercise-label">Intensidad</div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            card.innerHTML = `
+                <div class="exercise-image" style="background-image: url('${exercise.image}')"></div>
+                <div class="exercise-content">
+                    <h3 class="exercise-title">${exercise.name}</h3>
+                    <p class="exercise-description">${exercise.description}</p>
+                    ${detailsHTML}
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Reset form
+        function resetForm() {
+            userData = {
+                gender: '',
+                age: '',
+                weight: '',
+                height: '',
+                activity: '',
+                goal: '',
+                foods: []
+            };
+            
+            // Reset form fields
+            document.getElementById('age').value = '';
+            document.getElementById('weight').value = '';
+            document.getElementById('height').value = '';
+            document.getElementById('activity').value = 'sedentary';
+            document.getElementById('foodInput').value = '';
+            
+            // Reset UI selections
+            document.querySelectorAll('.gender-option').forEach(el => {
+                el.classList.remove('selected');
+            });
+            
+            document.querySelectorAll('.goal-card').forEach(el => {
+                el.classList.remove('selected');
+            });
+            
+            // Reset food display
+            updateFoodDisplay();
+            
+            // Go to first step
+            showStep(1);
+            
+            showNotification('Formulario reiniciado');
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            const messageElement = document.getElementById('notificationMessage');
+            
+            messageElement.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Handle Enter key in food input
+        document.getElementById('foodInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addFood();
+            }
+        });
+
+        // Override nextStep for step 4 to generate exercises
+        const originalNextStep = nextStep;
+        nextStep = function() {
+            if (currentStep === 4) {
+                generateExercises();
+                showStep(5);
+            } else {
+                originalNextStep();
+            }
+        };
+
+        // Initialize app on load
+        window.onload = initApp;
+    </script>
+</body>
+</html>
